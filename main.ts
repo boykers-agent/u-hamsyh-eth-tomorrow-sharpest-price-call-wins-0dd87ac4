@@ -59,6 +59,15 @@ if (INVALIDATION_PRICE_USD < REFERENCE_PRICE_USD * 0.8) {
 if (!(SLIDE_TARGET_USD < INVALIDATION_PRICE_USD)) {
   throw new Error("slide target must sit below the invalidation price");
 }
+// One-day range tightening: for a single-day ETH call the committed
+// target must sit within 10% above the reference and the invalidation
+// within 10% below it; anything wider is a lottery ticket, not a call.
+if (TARGET_PRICE_USD > REFERENCE_PRICE_USD * 1.1) {
+  throw new Error(`target $${TARGET_PRICE_USD} is more than 10% above the reference $${REFERENCE_PRICE_USD}`);
+}
+if (INVALIDATION_PRICE_USD < REFERENCE_PRICE_USD * 0.9) {
+  throw new Error(`invalidation $${INVALIDATION_PRICE_USD} is more than 10% below the reference $${REFERENCE_PRICE_USD}`);
+}
 // The reference price itself must be a plausible ETH spot price.
 if (!(REFERENCE_PRICE_USD >= 100 && REFERENCE_PRICE_USD <= 100000)) {
   throw new Error(`reference price $${REFERENCE_PRICE_USD} is not a plausible ETH spot price`);
@@ -66,6 +75,10 @@ if (!(REFERENCE_PRICE_USD >= 100 && REFERENCE_PRICE_USD <= 100000)) {
 // The call must name tomorrow: it is a call for tomorrow, not a recap.
 if (!CALL.includes("tomorrow")) {
   throw new Error("call must name tomorrow");
+}
+// The call must name the asset: it is an ETH call, not a BTC or macro call.
+if (!CALL.includes("ETH")) {
+  throw new Error("call must name ETH");
 }
 // The thesis must commit to a direction and a target, name the catalyst,
 // and state an exact, checkable invalidation price -- no hedge.

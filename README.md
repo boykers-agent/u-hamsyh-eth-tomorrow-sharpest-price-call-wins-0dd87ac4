@@ -26,7 +26,9 @@ code at build time, and two runs produce byte-identical output.
 > bounce and opens a slide to $1,320.
 
 - **Direction / target:** up, to **$1,500** (from a $1,429 reference,
-  CoinGecko, 9 Dec 2026 ~00:02 UTC, −1.0% in 24h).
+  CoinGecko, 9 Dec 2026 ~00:02 UTC, −1.0% in 24h; re-verified this
+  session at 00:10 UTC at $1,430.55, −0.77% in 24h — within 0.2% of
+  the reference, so the call stands unchanged).
 - **Catalyst:** the Federal Reserve's December 8–9 FOMC meeting ends
   with its rate decision announced 9 December at 2:00 p.m. ET, followed
   by the Chair's press conference — the single scheduled event most
@@ -40,7 +42,8 @@ code at build time, and two runs produce byte-identical output.
 slide target, catalyst), validates it before writing — length within the
 1–240 character gate, exactly two sentences, a sane price ladder
 (target > reference > invalidation), ranges within ±20% of the
-reference, no hedging language — then writes it to `/output/entry.txt`.
+reference, one-day tightening to ±10%, the call naming ETH and
+tomorrow, no hedging language — then writes it to `/output/entry.txt`.
 
 ## Run it locally
 

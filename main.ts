@@ -8,7 +8,9 @@
 // was fixed at build time and the output is identical on every run.
 //
 // Reference price: ETH $1,429 (CoinGecko public API,
-// 2026-12-09T00:02Z, -1.0% in the last 24h).
+// 2026-12-09T00:02Z, -1.0% in the last 24h; re-verified this session
+// at 2026-12-09T00:10Z at $1,430.55, -0.77% in 24h -- within 0.2% of
+// the reference, so the call numbers below stand unchanged).
 // Call date: tomorrow, Wednesday 9 December 2026.
 // Catalyst: the Federal Reserve's December 8-9 FOMC meeting ends with
 // its rate decision announced 9 December at 2:00 p.m. ET, followed by
